@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1952994058498661826
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1142927130776805010, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: details
+      value: "\u4E0D\u8981\u56E0\u4E3A\u5CED\u58C1\u662F\u9AD8\u7684  \u4FBF\u8BA9\u4F60\u7684\u7231\u60C5\u5750\u5728\u5CED\u58C1\u4E0A"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142927130776805010, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: basicPrice
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142927130776805010, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: potionName
+      value: "\u751F\u547D\u5927\u836F\u6C34"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142927130776805010, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: healthCount
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1142927130776805010, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: priceGrowRate
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1761788107857191913, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4071034352659134663, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_Name
+      value: BigHPPotion Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181554581110367141, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 89b4aeb59a6fadb4f8bf43402b0cfd85, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}

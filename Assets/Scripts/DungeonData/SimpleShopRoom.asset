@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8195ee9eed91d624882a46c2a6253744, type: 3}
+  m_Name: SimpleShopRoom
+  m_EditorClassIdentifier: 
+  roomKind: 8
+  iterations: 25
+  steps: 25
+  potsCreatePrecent: 0.1
+  potsContiousPrecent: 0.8
+  RandomlyCurrentPos: 0
+  obstacleCountRange: {x: 0, y: 0}
+  obstacleSizeRange: {x: 0, y: 0}
+  enemyCountRange: {x: 1, y: 1}
+  enemyKinds:
+  - {fileID: 2494606106139512291, guid: d30fd75375ac50f4382ba70ad99db9bd, type: 3}
+  goodsList:
+  - goods:
+    - {fileID: 6509961653912509463, guid: d413c5c778bc464438146339b7a737f3, type: 3}
+    - {fileID: 6509961653912509463, guid: 54df14e02165d3c46a4fa08a5d1a9aca, type: 3}
+    - {fileID: 6509961653912509463, guid: 40a13d55b2c38d14c9e8e272c598db83, type: 3}
+    - {fileID: 6509961653912509463, guid: dfb7c08133ee8aa4aaf909be20d4b319, type: 3}
+    - {fileID: 6509961653912509463, guid: 2a20f75fab9d97a40a6d8a273c9744a4, type: 3}
+    - {fileID: 6509961653912509463, guid: 1d58d42b0bf3f6647a9a056c721b1e68, type: 3}
+    - {fileID: 6509961653912509463, guid: aa8c11e3f6993a44e8b88812d55e1035, type: 3}
+    - {fileID: 6509961653912509463, guid: 578da5731d3383b4b83e5b4fbd602a53, type: 3}
+    - {fileID: 6509961653912509463, guid: dafaa7f3661e10a4584a2e815f4cdfc6, type: 3}
+    - {fileID: 6509961653912509463, guid: dfcdd80def2b3414eaaf5d1426e797c1, type: 3}
+    - {fileID: 6509961653912509463, guid: 6288cbec994b44d45a5066e3d0d3ee7e, type: 3}
+    - {fileID: 6509961653912509463, guid: 2a20f75fab9d97a40a6d8a273c9744a4, type: 3}
+    - {fileID: 6509961653912509463, guid: e2a12aa9ae4ac74449532a88edb0f2c9, type: 3}
+    - {fileID: 6509961653912509463, guid: 38448fd8c53879e40ac281f7eefccedf, type: 3}
+  - goods:
+    - {fileID: 4071034352659134663, guid: d53ae3babf73cd04ea497c902b893da7, type: 3}
+    - {fileID: 2550538854292137221, guid: 5548a3a40ff4c6343bd9d6866e784978, type: 3}
+  - goods:
+    - {fileID: 8312831106635196921, guid: 977dea7aa03c0024aba6115d122fa55b, type: 3}
+    - {fileID: 3754788418751122570, guid: 2aaae85663eb6334d9204d639574b693, type: 3}
+    - {fileID: 8835764176691331818, guid: 1091509711b71f04ebd5c51939254106, type: 3}
+    - {fileID: 5108047716442748342, guid: be565c94146f00747b0b7e2b4ed076c6, type: 3}
+    - {fileID: 1019302708552770918, guid: dc6262f0f4e2b0f4b95df578f35e0dbb, type: 3}
+    - {fileID: 1019302708552770918, guid: 557a6c05b2587444aa624a10b768e6fa, type: 3}
+    - {fileID: 5108047716442748342, guid: 56078bbddb45c0948810c4ad7f6a74b2, type: 3}
+    - {fileID: 1019302708552770918, guid: e3d3d117fb79ead4ba7add6ef9c08f5a, type: 3}
+    - {fileID: 4933688920509328383, guid: dd9980db701fe054e89a4cae66dfa008, type: 3}
+    - {fileID: 7965721333866063732, guid: 44d9f366ecb06ac49843c57f23d75eeb, type: 3}
+    - {fileID: 1231803012465866929, guid: 4353c40c3613d7b4cb3044814dc3b5d7, type: 3}
+    - {fileID: 5108047716442748342, guid: 84acb5b244b732042affe3ff117e709c, type: 3}

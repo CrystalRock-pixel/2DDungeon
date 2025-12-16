@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403a01c65bcfe9244b4dc1afd53ce097, type: 3}
+  m_Name: Floor3.0
+  m_EditorClassIdentifier: 
+  m_DefaultSprite: {fileID: 0}
+  m_DefaultGameObject: {fileID: 0}
+  m_DefaultColliderType: 0
+  m_TilingRules: []
+  weightedSprites:
+  - sprite: {fileID: -934675236, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 100
+  - sprite: {fileID: -535048389, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: 2062226437, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: -1669458951, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: -1309692005, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: 88802391, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: 1928384819, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: -2045927926, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: 439663982, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: -114543719, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: -414145089, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1
+  - sprite: {fileID: -2002891950, guid: bdfb6e3efc4564b4a88f1176b0c88949, type: 3}
+    weight: 1

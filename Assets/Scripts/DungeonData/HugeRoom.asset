@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8195ee9eed91d624882a46c2a6253744, type: 3}
+  m_Name: HugeRoom
+  m_EditorClassIdentifier: 
+  roomKind: 4
+  iterations: 50
+  steps: 50
+  potsCreatePrecent: 0.1
+  potsContiousPrecent: 0.8
+  RandomlyCurrentPos: 1
+  obstacleCountRange: {x: 5, y: 10}
+  obstacleSizeRange: {x: 6, y: 14}
+  enemyCountRange: {x: 7, y: 14}
+  enemyKinds:
+  - {fileID: 8411850477285464898, guid: f4e3a09e2975dd647a1ef921f7676050, type: 3}
+  - {fileID: 8202868118788421647, guid: 6f46ec6b38c3f55408aab381cd95543f, type: 3}
+  - {fileID: 8053019201147064102, guid: 1a7a916594c19814db9f06f1bd1c0601, type: 3}
+  - {fileID: 2494606106139512291, guid: fb14d413880e4dc4f93b6bac9c308572, type: 3}
+  - {fileID: 8411850477285464898, guid: c7753be874fab534c974dfdb23163ae4, type: 3}
+  goodsList: []
