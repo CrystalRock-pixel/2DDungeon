@@ -107,8 +107,8 @@ public class Bullet : MonoBehaviour,IObject
     protected virtual void RayCastCheck()
     {
         float distance = speed * 0.03f;
-        RaycastHit2D hit= Physics2D.Raycast(transform.position, rb.velocity.normalized, distance,LayerMask.GetMask("BulletTarget"));
-        if (hit.collider!=null)
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, rb.velocity.normalized, distance, LayerMask.GetMask("BulletTarget"));
+        if (hit.collider != null)
         {
             // ´¥·¢Åö×²Âß¼­
             OnCollision(hit);
