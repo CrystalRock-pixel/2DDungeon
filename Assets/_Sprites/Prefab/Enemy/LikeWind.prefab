@@ -349,7 +349,7 @@ MonoBehaviour:
   speed: 3
   maxHP: 5
   attackRange: 4
-  pursuitRange: 10
+  pursuitRange: 100
   attackCD: 0
   wanderChangeDirectionCD: 5
   touchHurtCount: 1

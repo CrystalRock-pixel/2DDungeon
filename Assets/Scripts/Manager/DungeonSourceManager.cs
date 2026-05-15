@@ -76,7 +76,7 @@ public class DungeonSourceManager : MonoBehaviour
     //}
     public void Start()
     {
-        level = 0;
+        //level = 0;
         player = Player.PlayerInstance;
         LoadingProgress = 0;
         levelIsOver = false;
@@ -138,7 +138,7 @@ public class DungeonSourceManager : MonoBehaviour
         DestroyAllObject();
         storeyParameters = storeyParameterList.ToDictionary(x => x.storeyKind, x => x.storeyParameter);
         DungeonData dungeonData;
-        if (level % 5 == 0&&level!=0)
+        if (level % 5 == 0 && level != 0)
         {
             dungeonData = storeyParameters[DungeonData.storeyKind.OneBoss];
         }

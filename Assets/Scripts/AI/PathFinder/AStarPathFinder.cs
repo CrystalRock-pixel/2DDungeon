@@ -37,7 +37,7 @@ public class AStarPathFinder
 
         try
         {
-            while (openSet.Count > 0 || currentStep >= maxSteps)//////////
+            while (openSet.Count > 0 && currentStep <= maxSteps)//////////
             {
                 currentStep++;
                 AStarNode currentNode = openSet.RemoveFirst();

@@ -9,8 +9,8 @@ public class Player : MonoBehaviour
     [SerializeField]
     public float velocity = 2f;
     [SerializeField]
-    public float HP = 5f;
-    private float maxHP = 5f;
+    public float HP = 1000f;
+    private float maxHP = 1000f;
 
     public int goldCount = 0;
     public float invincibleTimeInjured = 0.5f;

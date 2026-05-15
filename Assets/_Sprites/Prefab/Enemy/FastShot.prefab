@@ -182,7 +182,7 @@ MonoBehaviour:
   maxHP: 4
   attackRange: 8
   pursuitRange: 100
-  attackCD: 1
+  attackCD: 3
   wanderChangeDirectionCD: 5
   touchHurtCount: 0
   fallGoldRange: {x: 4, y: 7}

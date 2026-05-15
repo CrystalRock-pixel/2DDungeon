@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: NormalBoss
   m_EditorClassIdentifier: 
   roomKind: 5
-  iterations: 80
-  steps: 80
+  iterations: 100
+  steps: 300
   potsCreatePrecent: 0.1
   potsContiousPrecent: 0.8
   RandomlyCurrentPos: 0
