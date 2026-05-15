@@ -29,16 +29,18 @@ public abstract class  Enemy : MonoBehaviour,IObject
     [HideInInspector]
     public bool isDead = false;
 
-    //aiÒÆ¶¯
+    //aiï¿½Æ¶ï¿½
     [HideInInspector]
     public List<Vector2Int> targetPath = new List<Vector2Int>();
     [HideInInspector]
     public int currentPathIndex = 0;
     public AStarPathFinder pathfinder;
-    protected Coroutine UpdatePathCoroutine;
 
+    [HideInInspector]
+    public Vector2Int lastKnownPlayerPos;
 
-    public float repathInterval = 0.5f;
+    [HideInInspector]
+    public int pathRequestVersion;
 
     public GameObject weapon;
     public GameObject bullet;
@@ -173,10 +175,6 @@ public abstract class  Enemy : MonoBehaviour,IObject
                 }
             }
         }
-        if (UpdatePathCoroutine != null)
-        {
-            StopCoroutine(UpdatePathCoroutine);
-        }
 
         Invoke("Destroy", 0.1f);
     }
@@ -231,25 +229,6 @@ public abstract class  Enemy : MonoBehaviour,IObject
             isDead=true;
         }
     }
-    protected virtual IEnumerator UpdatePath()
-    {
-        while (true)
-        {
-            Vector2Int start = new Vector2Int(
-                Mathf.RoundToInt(transform.position.x),
-                Mathf.RoundToInt(transform.position.y)
-            );
-            Vector2Int target = new Vector2Int(
-                Mathf.RoundToInt(targetPos.x),
-                Mathf.RoundToInt(targetPos.y)
-            );
-
-            targetPath = pathfinder.FindPath(start, target);
-            currentPathIndex = 0;
-
-            yield return new WaitForSeconds(repathInterval);
-        }
-    }
 
     public virtual void Reset()
     {
@@ -259,5 +238,8 @@ public abstract class  Enemy : MonoBehaviour,IObject
         isActive = false;
         isDead = false;
         HP = maxHP;
+
+        lastKnownPlayerPos = Vector2Int.zero;
+
     }
 }

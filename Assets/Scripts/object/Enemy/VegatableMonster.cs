@@ -63,23 +63,16 @@ public class VegatableMonster : Enemy
     {
         if (!isActive)
         {
-            if (UpdatePathCoroutine != null)
-            {
-                StopCoroutine(UpdatePathCoroutine);
-            }
-            UpdatePathCoroutine = StartCoroutine(UpdatePath());
             isActive = true;
         }
-        if (isActive)
+        DungeonSourceManager.Instance.RequestPath(this);
+        if (currentPathIndex >= targetPath.Count) return;
+        Vector2Int targetPos = new Vector2Int(targetPath[currentPathIndex].x, targetPath[currentPathIndex].y);
+        Vector2 direction = targetPos - pos;
+        rb.velocity = direction * speed;
+        if ((targetPos - pos).magnitude < 0.1f)
         {
-            if (currentPathIndex >= targetPath.Count) return;
-            Vector2Int targetPos=new Vector2Int(targetPath[currentPathIndex].x, targetPath[currentPathIndex].y);
-            Vector2 direction = targetPos - pos;
-            rb.velocity = direction * speed;
-            if ((targetPos - pos).magnitude < 0.1f)
-            {
-                currentPathIndex++;
-            }
+            currentPathIndex++;
         }
     }
     protected override void Stop()
@@ -87,10 +80,7 @@ public class VegatableMonster : Enemy
         if (isActive)
         {
             isActive = false;
-            if (UpdatePathCoroutine != null)
-            {
-                StopCoroutine(UpdatePathCoroutine);
-            }
+            rb.velocity = Vector2.zero;
         }
     }
     protected override void Die()

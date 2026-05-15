@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,16 +57,26 @@ public class DungeonSourceManager : MonoBehaviour
         public DungeonData storeyParameter;
     }
     protected Dictionary<DungeonData.storeyKind, DungeonData> storeyParameters;
-
     public string levelTarget;
 
-    ////µ¥ÀıÈ·±£²»Í¬³¡¾°¹²ÓÃÒ»¸ö×ÊÔ´¹ÜÀíÆ÷
+    // å¯»è·¯é˜Ÿåˆ—ç›¸å…³
+    private struct PathRequest
+    {
+        public Enemy enemy;
+        public int version;
+    }
+    private Queue<PathRequest> pathQueue = new Queue<PathRequest>();
+    private int pathVersion = 0;
+    [SerializeField] private int maxPathsPerFrame = 2;
+    [SerializeField] private float repathDistanceThreshold = 2f;
+
+    ////å•ä¾‹ç¡®ä¿ä¸åŒåœºæ™¯å…±ç”¨ä¸€ä¸ªèµ„æºç®¡ç†å™¨
     //void Awake()
     //{
     //    if (Instance == null)
     //    {
     //        Instance = this;
-    //        DontDestroyOnLoad(gameObject); // ¿ç³¡¾°³Ö¾Ã»¯
+    //        DontDestroyOnLoad(gameObject); // è·¨åœºæ™¯æŒä¹…åŒ–
     //    }
     //    else
     //    {
@@ -250,7 +260,7 @@ public class DungeonSourceManager : MonoBehaviour
 
     public Vector2 FindSafeSpawnPoint(Vector2Int CreatePos,HashSet<Vector2Int> safePath)
     {
-        Vector2Int origin = CreatePos; // Ä¬ÈÏÉú³Éµã£¨¸ù¾İĞèÇóĞŞ¸Ä£©
+        Vector2Int origin = CreatePos; // é»˜è®¤ç”Ÿæˆç‚¹ï¼ˆæ ¹æ®éœ€æ±‚ä¿®æ”¹ï¼‰
         Collider2D hit = Physics2D.OverlapCircle(new Vector2(origin.x + 0.5f, origin.y + 0.5f), checkRadius, LayerMask.GetMask("BulletTarget"));
         if (hit == null && safePath.Contains(origin))
         {
@@ -262,19 +272,19 @@ public class DungeonSourceManager : MonoBehaviour
         //}
         //for (int i = 0; i < maxCheckAttempts; i++)
         //{
-        //    // ¼ì²âµ±Ç°Î»ÖÃÊÇ·ñ±»ÕÏ°­ÎïÕ¼¾İ
+        //    // æ£€æµ‹å½“å‰ä½ç½®æ˜¯å¦è¢«éšœç¢ç‰©å æ®
         //    Collider2D hit = Physics2D.OverlapCircle(origin, checkRadius, LayerMask.GetMask("BulletTarget"));
         //    if (hit==null)
         //    {
         //        return new Vector2(origin.x + 0.5f, origin.y + 0.5f);
         //    }
-        //    // Ëæ»úÆ«ÒÆ·½Ïò£¨¿Éµ÷ÕûÆ«ÒÆ·¶Î§£©
+        //    // éšæœºåç§»æ–¹å‘ï¼ˆå¯è°ƒæ•´åç§»èŒƒå›´ï¼‰
         //    Vector2 randomDir = UnityEngine.Random.insideUnitCircle.normalized * 2.0f;
         //    origin += new Vector2(randomDir.x, randomDir.y);
         //}
         foreach (var direction in BasicDirection.allDirections)
         {
-            // Ëæ»úÆ«ÒÆ·½Ïò£¨¿Éµ÷ÕûÆ«ÒÆ·¶Î§£©
+            // éšæœºåç§»æ–¹å‘ï¼ˆå¯è°ƒæ•´åç§»èŒƒå›´ï¼‰
             Vector2Int randomDir =origin+direction;
             hit = Physics2D.OverlapCircle(new Vector2(randomDir.x + 0.5f, randomDir.y + 0.5f), checkRadius, LayerMask.GetMask("BulletTarget"));
             if (hit == null&&safePath.Contains(randomDir))
@@ -282,7 +292,7 @@ public class DungeonSourceManager : MonoBehaviour
                 return new Vector2(randomDir.x + 0.5f, randomDir.y + 0.5f);
             }
         }
-            //8·½Ïò²éÕÒÊ§°Ü£¬±éÀú5*5Çø¼ä
+            //8æ–¹å‘æŸ¥æ‰¾å¤±è´¥ï¼Œéå†5*5åŒºé—´
         foreach (var direction in BasicDirection.allDirections)
         {
             Vector2Int randomDir =origin+direction;
@@ -296,14 +306,14 @@ public class DungeonSourceManager : MonoBehaviour
                 }
             }
         }
-        Debug.LogWarning(origin+"Î´ÕÒµ½°²È«Éú³Éµã£¬·µ»Ø¿Õ£¡");
+        Debug.LogWarning(origin+"æœªæ‰¾åˆ°å®‰å…¨ç”Ÿæˆç‚¹ï¼Œè¿”å›ç©ºï¼");
         return default(Vector2);
     }
     public void AddKillCount()
     {
         totalKillCount++;
     }
-    //Ñ¡ÔñËæ»úµØÀÎ²ãĞÎÊ½
+    //é€‰æ‹©éšæœºåœ°ç‰¢å±‚å½¢å¼
     protected DungeonData SelectRandomStoreyParametersFromDictionary(Dictionary<DungeonData.storeyKind, DungeonData> storeyParameters)
     {
         var Keys = storeyParameters.Keys.ToList();
@@ -319,18 +329,63 @@ public class DungeonSourceManager : MonoBehaviour
     {
         if (totalKillCount >= (int)(maxEnemyCount * 0.8)&&maxEnemyCount>=2)
         {
-            levelTarget = "Ä¿±ê´ï³É£¬°´spaceÇ°ÍùÏÂÒ»²ã";
+            levelTarget = "ç›®æ ‡è¾¾æˆï¼ŒæŒ‰spaceå‰å¾€ä¸‹ä¸€å±‚";
             levelIsOver = true;
         }
         //else if (maxEnemyCount < 2 && totalKillCount == maxEnemyCount)
         //{
-        //    levelTarget = "Ä¿±ê´ï³É£¬°´spaceÇ°ÍùÏÂÒ»²ã";
+        //    levelTarget = "ç›®æ ‡è¾¾æˆï¼ŒæŒ‰spaceå‰å¾€ä¸‹ä¸€å±‚";
         //    levelIsOver = true;
         //}
         else
         {
-            levelTarget = "²ãÊı:" + level + " »÷É±µĞÈË:" + totalKillCount + "/" + (int)(maxEnemyCount * 0.8);
+            levelTarget = "å±‚æ•°:" + level + " å‡»æ€æ•Œäºº:" + totalKillCount + "/" + (int)(maxEnemyCount * 0.8);
         }
         return levelTarget;
+    }
+}
+
+    public void RequestPath(Enemy enemy)
+    {
+        Vector2Int playerPos = new Vector2Int(
+            Mathf.RoundToInt(player.transform.position.x),
+            Mathf.RoundToInt(player.transform.position.y));
+
+        if (enemy.targetPath.Count > 0
+         && enemy.currentPathIndex < enemy.targetPath.Count
+         && (playerPos - enemy.lastKnownPlayerPos).sqrMagnitude
+            < repathDistanceThreshold * repathDistanceThreshold)
+            return;
+
+        if (enemy.pathRequestVersion == pathVersion) return;
+        enemy.pathRequestVersion = pathVersion;
+
+        pathQueue.Enqueue(new PathRequest { enemy = enemy, version = pathVersion });
+    }
+
+    private void LateUpdate()
+    {
+        int processed = 0;
+        while (pathQueue.Count > 0 && processed < maxPathsPerFrame)
+        {
+            PathRequest req = pathQueue.Dequeue();
+
+            if (req.enemy == null || req.enemy.pathRequestVersion != req.version)
+                continue;
+
+            Vector2Int start = new Vector2Int(
+                Mathf.RoundToInt(req.enemy.transform.position.x),
+                Mathf.RoundToInt(req.enemy.transform.position.y));
+            Vector2Int target = new Vector2Int(
+                Mathf.RoundToInt(player.transform.position.x),
+                Mathf.RoundToInt(player.transform.position.y));
+
+            req.enemy.targetPath = req.enemy.pathfinder.FindPath(start, target);
+            req.enemy.currentPathIndex = 0;
+            req.enemy.lastKnownPlayerPos = target;
+
+            processed++;
+        }
+        pathVersion++;
     }
 }
